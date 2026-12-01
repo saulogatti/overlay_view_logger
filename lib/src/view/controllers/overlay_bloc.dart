@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:overlay_view_logger/src/core/result/result_obj.dart';
 import 'package:overlay_view_logger/src/core/type_register.dart';
@@ -10,10 +12,12 @@ import 'overlay_bloc_state.dart';
 /// Controller de estados do overlay: busca registros no repositório e emite
 /// loading/success/error para a camada de visão.
 class OverlayBloc extends Cubit<OverlayBlocState> {
+  late final StreamSubscription<RegisterEntity> _removals;
   late final RegisterRepository _registerRepository;
   OverlayBloc({required RegisterRepository registerRepository})
     : super(const OverlayBlocState.initial()) {
     _registerRepository = registerRepository;
+    _removals = registerRepository.removedRegisters.listen(_onRemoved);
   }
 
   /// Adiciona um registro
@@ -51,6 +55,30 @@ class OverlayBloc extends Cubit<OverlayBlocState> {
       },
       onFailure: (error) => emit(OverlayBlocState.error(error: error)),
     );
+  }
+
+  /// Remove a linha selecionada preservando o filtro e a posição da lista.
+  Future<void> removeRegister(RegisterEntity register) async {
+    final result = await _registerRepository.removeRegister(register);
+    if (isClosed) return;
+    if (result case Failure(:final error)) {
+      emit(OverlayBlocState.error(error: error));
+    }
+  }
+
+  void _onRemoved(RegisterEntity register) {
+    if (state case OverlayBlocStateSuccess(:final registers)) {
+      final remaining = List<RegisterEntity>.of(registers);
+      if (remaining.remove(register)) {
+        emit(OverlayBlocState.success(registers: remaining));
+      }
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    await _removals.cancel();
+    await super.close();
   }
 
   /// Remove todos os registros

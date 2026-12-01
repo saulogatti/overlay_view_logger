@@ -18,6 +18,11 @@ import '../../domain/repositories/register_repository.dart';
 /// {@category controllers}
 class RegisterRepositoryImpl implements RegisterRepository {
   static RegisterRepositoryImpl? _instance;
+  final _removals = StreamController<RegisterEntity>.broadcast(sync: true);
+
+  @override
+  Stream<RegisterEntity> get removedRegisters => _removals.stream;
+
   final DataManager dataManager = DataManager(
     registerProvider: MemoryObjectDataSource(),
   );
@@ -94,6 +99,7 @@ class RegisterRepositoryImpl implements RegisterRepository {
   Future<Result<void, ErrorObj>> removeRegister(RegisterEntity register) async {
     try {
       await dataManager.removeRegister(register);
+      _removals.add(register);
       return Result.success(null);
     } on Exception catch (error, stackTrace) {
       return Result.failure(

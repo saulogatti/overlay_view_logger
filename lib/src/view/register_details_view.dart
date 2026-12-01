@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overlay_view_logger/overlay_register.dart';
 import 'package:overlay_view_logger/src/view/extensions/registry_extension.dart';
 
-import '../domain/entities/register_entitie.dart';
-
 class RegisterDetailsView extends StatelessWidget {
-  final RegisterEntity register;
-
   const RegisterDetailsView({required this.register, super.key});
+
+  final RegisterEntity register;
 
   @override
   Widget build(BuildContext context) {
@@ -15,19 +14,13 @@ class RegisterDetailsView extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _DetailItem(
-            label: 'Data de criação',
-            value: register.formattedCreatedAt,
-          ),
+          _DetailItem(label: 'Data de criação', value: register.formattedCreatedAt),
           _DetailItem(label: 'Tag', value: register.tag),
           _DetailItem(label: 'Título', value: register.title),
           _DetailItem(label: 'Descrição', value: register.description),
 
           _DetailItem(label: 'Tipo do objeto', value: register.typeObject),
-          _DetailItem(
-            label: 'Tipo do registro',
-            value: register.typeRegister.name,
-          ),
+          _DetailItem(label: 'Tipo do registro', value: register.typeRegister.name),
         ],
       ),
     );
@@ -35,10 +28,10 @@ class RegisterDetailsView extends StatelessWidget {
 }
 
 class _DetailItem extends StatelessWidget {
+  const _DetailItem({required this.label, required this.value});
+
   final String label;
   final String value;
-
-  const _DetailItem({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +44,7 @@ class _DetailItem extends StatelessWidget {
           children: [
             Text(
               label,
-              style: Theme.of(
-                context,
-              ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Text(value),

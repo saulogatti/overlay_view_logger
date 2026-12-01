@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
-
-import 'controllers/overlay_bloc.dart';
-import 'controllers/overlay_bloc_state.dart';
-import 'widgets/list_widget.dart';
+import 'package:overlay_view_logger/src/view/controllers/overlay_bloc.dart';
+import 'package:overlay_view_logger/src/view/controllers/overlay_bloc_state.dart';
+import 'package:overlay_view_logger/src/view/widgets/list_widget.dart';
 
 class OverlayBaseView extends StatefulWidget {
   const OverlayBaseView({super.key});
@@ -21,13 +20,9 @@ class _OverlayBaseViewState extends State<OverlayBaseView> {
       builder: (context, state) {
         return switch (state) {
           OverlayBlocStateInitial() => _buildSuccessEmpty(),
-          OverlayBlocStateLoading() => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          OverlayBlocStateError(error: final error) => Center(
-            child: Text(error.toString()),
-          ),
-          OverlayBlocStateSuccess(registers: final registers) =>
+          OverlayBlocStateLoading() => const Center(child: CircularProgressIndicator()),
+          OverlayBlocStateError(:final error) => Center(child: Text(error.toString())),
+          OverlayBlocStateSuccess(:final registers) =>
             registers.isEmpty
                 ? _buildSuccessEmpty()
                 : Column(

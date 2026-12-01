@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
 import 'package:overlay_view_logger/src/view/controllers/overlay_bloc.dart';
 import 'package:overlay_view_logger/src/view/extensions/registry_extension.dart';
@@ -18,26 +18,17 @@ class CardWidget extends StatelessWidget {
           Expanded(
             child: InkWell(
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => RegisterDetailsView(register: register),
-                ),
+                MaterialPageRoute<void>(builder: (_) => RegisterDetailsView(register: register)),
               ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 48),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 3,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        register.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      Text(register.title, maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text(
                         '${register.typeRegister.name.toUpperCase()} · ${register.formattedCreatedAt}',
                         maxLines: 1,
@@ -52,8 +43,7 @@ class CardWidget extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Excluir registro',
-            onPressed: () =>
-                context.read<OverlayBloc>().removeRegister(register),
+            onPressed: () => context.read<OverlayBloc>().removeRegister(register),
             icon: const Icon(Icons.delete_outline),
           ),
         ],

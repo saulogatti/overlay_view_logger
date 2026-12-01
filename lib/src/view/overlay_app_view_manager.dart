@@ -6,8 +6,7 @@ import 'package:overlay_view_logger/src/view/overlay_app_view.dart';
 class OverlayAppViewManager {
   static final _routes = <RawDialogRoute<void>>[];
 
-  static OverlayEntry? get overlayEntry =>
-      _routes.lastOrNull?.overlayEntries.lastOrNull;
+  static OverlayEntry? get overlayEntry => _routes.lastOrNull?.overlayEntries.lastOrNull;
 
   static void removeOverlayAppView() {
     final RawDialogRoute<void>? route = _routes.lastOrNull;
@@ -20,11 +19,7 @@ class OverlayAppViewManager {
     }
   }
 
-  static void showOverlayAppView(
-    BuildContext context,
-    double width,
-    double height,
-  ) {
+  static void showOverlayAppView(BuildContext context, double width, double height) {
     if (width <= 0 || height <= 0) {
       throw ArgumentError('Width and height must be greater than 0');
     }
@@ -124,8 +119,7 @@ class LogOverlayNavigation extends NavigatorObserver {
         child: SafeArea(
           child: ValueListenableBuilder<bool>(
             valueListenable: _showButton,
-            builder: (context, visible, child) =>
-                visible ? child! : const SizedBox.shrink(),
+            builder: (context, visible, child) => visible ? child! : const SizedBox.shrink(),
             child: Semantics(
               label: 'Abrir log',
               child: FloatingActionButton.small(

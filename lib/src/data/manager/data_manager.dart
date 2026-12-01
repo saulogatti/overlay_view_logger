@@ -23,31 +23,43 @@ class DataManager {
   ///
   /// Retorna:
   /// Uma lista com os registros do tipo do [register] após a inclusão.
-  Future<List<RegisterEntity>> addRegister(RegisterEntity register) async {
-    final listTypeRegistersModel = await _getTypeRegisters(
-      register.typeRegister,
+  Future<List<RegisterEntity>> addRegister(RegisterEntity register) =>
+      _write(() async {
+        final current = await _getTypeRegisters(register.typeRegister);
+        final updated = ListTypeRegistersModel(
+          typeRegister: register.typeRegister,
+          listRegisters: [
+            ...current.listRegisters,
+            RegisterModel.fromEntity(register),
+          ],
+        );
+        await registerProvider.saveData(updated);
+        _mapTypeRegisters[register.typeRegister] = updated;
+        return updated.listRegistersEntities;
+      });
+
+  /// Exclui a ocorrência retornada por uma consulta deste gerenciador.
+  Future<void> removeRegister(RegisterEntity register) => _write(() async {
+    final current = await _getTypeRegisters(register.typeRegister);
+    final remaining = current.listRegisters.toList();
+    if (!remaining.remove(register)) return;
+    final updated = ListTypeRegistersModel(
+      typeRegister: register.typeRegister,
+      listRegisters: remaining,
     );
-    listTypeRegistersModel.addRegister(RegisterModel.fromEntity(register));
-    await registerProvider.saveData(listTypeRegistersModel);
-    return listTypeRegistersModel.listRegistersEntities;
-  }
+    await registerProvider.saveData(updated);
+    _mapTypeRegisters[register.typeRegister] = updated;
+  });
 
   /// Retorna todos os registros persistidos, agregados por tipo.
   ///
   /// Retorna:
   /// Uma lista contendo registros de todos os [TypeRegister] disponíveis.
   Future<List<RegisterEntity>> getAllRegisters() async {
-    if (_mapTypeRegisters.keys.length != TypeRegister.values.length) {
-      for (final typeRegister in TypeRegister.values) {
-        final listTypeRegistersModel = await _getTypeRegisters(typeRegister);
-        _mapTypeRegisters[typeRegister] = listTypeRegistersModel;
-      }
-    }
     final listRegistersEntities = <RegisterEntity>[];
-    for (final typeRegister in TypeRegister.values) {
-      listRegistersEntities.addAll(
-        _mapTypeRegisters[typeRegister]!.listRegistersEntities,
-      );
+    for (final TypeRegister type in TypeRegister.values) {
+      final ListTypeRegistersModel current = await _getTypeRegisters(type);
+      listRegistersEntities.addAll(current.listRegistersEntities);
     }
     return listRegistersEntities;
   }
@@ -67,26 +79,36 @@ class DataManager {
   }
 
   /// Remove todos os registros persistidos, independente do tipo.
-  Future<void> removeAllRegisters() async {
+  Future<void> removeAllRegisters() => _write(() async {
     _mapTypeRegisters.clear();
     for (final typeRegister in TypeRegister.values) {
       await registerProvider.saveData(
         ListTypeRegistersModel(typeRegister: typeRegister),
       );
     }
-  }
+  });
 
   /// Remove todos os registros persistidos para o tipo informado.
   ///
   /// Parâmetros:
   /// - `typeRegister`: tipo de registros a serem removidos.
-  Future<void> removeRegistersByType({
-    required TypeRegister typeRegister,
-  }) async {
-    _mapTypeRegisters.remove(typeRegister);
-    await registerProvider.saveData(
-      ListTypeRegistersModel(typeRegister: typeRegister),
+  Future<void> removeRegistersByType({required TypeRegister typeRegister}) =>
+      _write(() async {
+        _mapTypeRegisters.remove(typeRegister);
+        await registerProvider.saveData(
+          ListTypeRegistersModel(typeRegister: typeRegister),
+        );
+      });
+
+  Future<void> _pendingWrite = Future<void>.value();
+
+  Future<T> _write<T>(Future<T> Function() operation) {
+    final result = _pendingWrite.then((_) => operation());
+    _pendingWrite = result.then<void>(
+      (_) {},
+      onError: (Object error, StackTrace stack) {},
     );
+    return result;
   }
 
   Future<ListTypeRegistersModel> _getTypeRegisters(
@@ -96,16 +118,16 @@ class DataManager {
       return _mapTypeRegisters[typeRegister]!;
     }
     final listTypeRegistersModel = await registerProvider.getData(typeRegister);
-    _mapTypeRegisters[typeRegister] = listTypeRegistersModel;
-    return listTypeRegistersModel;
+    return _mapTypeRegisters.putIfAbsent(
+      typeRegister,
+      () => listTypeRegistersModel,
+    );
   }
 }
 
 extension on ListTypeRegistersModel {
-  /// Converte a lista interna de [RegisterModel] para uma lista de [RegisterEntity].
-  ///
-  /// Retorna:
-  /// Lista de entidades convertidas.
+  // Os modelos são entidades imutáveis. Preservar suas referências distingue
+  // ocorrências idênticas, inclusive em registros antigos sem identificador.
   List<RegisterEntity> get listRegistersEntities =>
-      listRegisters.map((e) => RegisterModel.toEntity(e)).toList();
+      List<RegisterEntity>.of(listRegisters);
 }

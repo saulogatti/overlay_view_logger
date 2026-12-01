@@ -14,6 +14,10 @@ abstract interface class RegisterRepository {
   Future<Result<List<RegisterEntity>, ErrorObj>> getRegistersByType({
     required TypeRegister type,
   });
+
+  /// Exclui apenas a ocorrência selecionada em uma consulta do repositório.
+  Future<Result<void, ErrorObj>> removeRegister(RegisterEntity register);
+
   // Remove todo
   Future<Result<void, ErrorObj>> removeAllRegisters();
   // Remove todo por tipo de registro

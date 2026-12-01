@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:overlay_view_logger/src/view/overlay_app_view.dart';
 

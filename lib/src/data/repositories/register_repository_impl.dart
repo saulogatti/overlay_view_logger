@@ -91,6 +91,18 @@ class RegisterRepositoryImpl implements RegisterRepository {
   }
 
   @override
+  Future<Result<void, ErrorObj>> removeRegister(RegisterEntity register) async {
+    try {
+      await dataManager.removeRegister(register);
+      return Result.success(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.failure(
+        ErrorObj(message: error.toString(), description: stackTrace.toString()),
+      );
+    }
+  }
+
+  @override
   /// Remove todos os registros persistidos, independente do tipo.
   ///
   /// Retorna:

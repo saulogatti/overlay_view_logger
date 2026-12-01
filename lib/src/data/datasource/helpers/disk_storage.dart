@@ -27,12 +27,9 @@ final class DiskStorage {
   /// Observação:
   /// Se os parâmetros forem inválidos, este método pode lançar
   /// [DiskStorageError].
-  static Future<void> deleteFile({
-    required String directoryPath,
-    required String fileName,
-  }) async {
-    final File file = File(_getFilePath(directoryPath, fileName));
-    if (await file.exists()) {
+  static Future<void> deleteFile({required String directoryPath, required String fileName}) async {
+    final file = File(_getFilePath(directoryPath, fileName));
+    if (file.existsSync()) {
       await file.delete();
     }
   }
@@ -65,14 +62,13 @@ final class DiskStorage {
     }
     if (!directoryPath.contains(Platform.pathSeparator)) {
       throw DiskStorageError(
-        message:
-            'caminho do diretório não tem separador de caminho $directoryPath',
+        message: 'caminho do diretório não tem separador de caminho $directoryPath',
         errorEnum: DiskStorageErrorEnum.directoryPathNotContainsPathSeparator,
         stackTrace: StackTrace.current,
       );
     }
-    final Directory directory = Directory(directoryPath);
-    if (await directory.exists()) {
+    final directory = Directory(directoryPath);
+    if (directory.existsSync()) {
       return directory;
     }
     return await directory.create(recursive: true);
@@ -90,11 +86,8 @@ final class DiskStorage {
   /// Observação:
   /// Se os parâmetros forem inválidos, este método pode lançar
   /// [DiskStorageError].
-  static Future<bool> fileExists({
-    required String directoryPath,
-    required String fileName,
-  }) async {
-    return await File(_getFilePath(directoryPath, fileName)).exists();
+  static Future<bool> fileExists({required String directoryPath, required String fileName}) async {
+    return File(_getFilePath(directoryPath, fileName)).existsSync();
   }
 
   /// Lê o conteúdo de um arquivo de texto.
@@ -113,8 +106,8 @@ final class DiskStorage {
     required String directoryPath,
     required String fileName,
   }) async {
-    final File file = File(_getFilePath(directoryPath, fileName));
-    if (!await file.exists()) {
+    final file = File(_getFilePath(directoryPath, fileName));
+    if (!file.existsSync()) {
       return null;
     }
     return await file.readAsString();
@@ -153,12 +146,8 @@ final class DiskStorage {
     bool append = false,
   }) async {
     await ensureDirectoryExists(directoryPath);
-    final File file = File(_getFilePath(directoryPath, fileName));
-    await file.writeAsString(
-      content,
-      mode: append ? FileMode.append : FileMode.write,
-      flush: true,
-    );
+    final file = File(_getFilePath(directoryPath, fileName));
+    await file.writeAsString(content, mode: append ? FileMode.append : FileMode.write, flush: true);
   }
 
   /// Gera o caminho completo do arquivo a partir do diretório e do nome.
@@ -198,7 +187,7 @@ final class DiskStorage {
       );
     }
 
-    final extensionFile = path.extension(fileName);
+    final String extensionFile = path.extension(fileName);
     if (extensionFile.isEmpty) {
       throw DiskStorageError(
         message: 'nome do arquivo sem extensão $fileName',

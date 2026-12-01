@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:overlay_view_logger/src/view/extensions/registry_extension.dart';
 
 import '../domain/entities/register_entitie.dart';

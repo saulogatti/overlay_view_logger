@@ -7,18 +7,16 @@ import 'package:overlay_view_logger/src/data/models/list_type_registers_model.da
 /// Esta implementação mantém um mapa em memória com uma lista por tipo e
 /// fornece leitura/escrita sem depender de persistência em disco.
 final class MemoryObjectDataSource implements RegisterDataSourceProvider {
-  late final Map<TypeRegister, ListTypeRegistersModel> _mapTypeRegisters;
-
   /// Cria uma instância inicializando listas vazias para todos os valores de
   /// [TypeRegister].
   MemoryObjectDataSource() {
     _mapTypeRegisters = <TypeRegister, ListTypeRegistersModel>{};
-    for (final typeRegister in TypeRegister.values) {
-      _mapTypeRegisters[typeRegister] = ListTypeRegistersModel(
-        typeRegister: typeRegister,
-      );
+    for (final TypeRegister typeRegister in TypeRegister.values) {
+      _mapTypeRegisters[typeRegister] = ListTypeRegistersModel(typeRegister: typeRegister);
     }
   }
+
+  late final Map<TypeRegister, ListTypeRegistersModel> _mapTypeRegisters;
 
   @override
   /// Obtém os registros persistidos para o [typeRegister] informado.

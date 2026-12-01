@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:overlay_view_logger/src/core/type_register.dart';
 
-import '../../domain/entities/register_entitie.dart';
+import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
 
 part 'register_model.g.dart';
 
@@ -43,8 +43,7 @@ class RegisterModel extends RegisterEntity {
   ///
   /// Retorna:
   /// Um [RegisterModel] instanciado a partir do JSON.
-  factory RegisterModel.fromJson(Map<String, dynamic> json) =>
-      _$RegisterModelFromJson(json);
+  factory RegisterModel.fromJson(Map<String, dynamic> json) => _$RegisterModelFromJson(json);
 
   /// Converte este [RegisterModel] em um mapa JSON.
   Map<String, dynamic> toJson() => _$RegisterModelToJson(this);

@@ -1,13 +1,12 @@
 import 'dart:async';
 
+import 'package:overlay_view_logger/src/core/errors/error_obj.dart';
+import 'package:overlay_view_logger/src/core/result/result_obj.dart';
 import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/data/datasource/drivers/memory_object_data_source.dart';
 import 'package:overlay_view_logger/src/data/manager/data_manager.dart';
-
-import '../../core/errors/error_obj.dart';
-import '../../core/result/result_obj.dart';
-import '../../domain/entities/register_entitie.dart';
-import '../../domain/repositories/register_repository.dart';
+import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
+import 'package:overlay_view_logger/src/domain/repositories/register_repository.dart';
 
 /// Repositório que persiste e consulta [RegisterEntity] usando [DataManager].
 ///
@@ -17,22 +16,18 @@ import '../../domain/repositories/register_repository.dart';
 ///
 /// {@category controllers}
 class RegisterRepositoryImpl implements RegisterRepository {
-  static RegisterRepositoryImpl? _instance;
-  final _removals = StreamController<RegisterEntity>.broadcast(sync: true);
-
-  @override
-  Stream<RegisterEntity> get removedRegisters => _removals.stream;
-
-  final DataManager dataManager = DataManager(
-    registerProvider: MemoryObjectDataSource(),
-  );
-
-  /// Retorna uma instância singleton do repositório.
   factory RegisterRepositoryImpl() {
     _instance ??= RegisterRepositoryImpl._internal();
     return _instance!;
   }
   RegisterRepositoryImpl._internal();
+  static RegisterRepositoryImpl? _instance;
+
+  final _removals = StreamController<RegisterEntity>.broadcast(sync: true);
+  final DataManager dataManager = DataManager(registerProvider: MemoryObjectDataSource());
+
+  @override
+  Stream<RegisterEntity> get removedRegisters => _removals.stream;
 
   @override
   /// Adiciona um [RegisterEntity] ao armazenamento e retorna a lista atual.
@@ -43,11 +38,9 @@ class RegisterRepositoryImpl implements RegisterRepository {
   /// Retorna:
   /// Um [Result] com a lista de registros atualizada em caso de sucesso, ou
   /// `Result.failure(ErrorObj)` em caso de falha.
-  Future<Result<List<RegisterEntity>, ErrorObj>> addRegister(
-    RegisterEntity register,
-  ) async {
+  Future<Result<List<RegisterEntity>, ErrorObj>> addRegister(RegisterEntity register) async {
     try {
-      final registers = await dataManager.addRegister(register);
+      final List<RegisterEntity> registers = await dataManager.addRegister(register);
       return Result.success(registers);
     } on Exception catch (error, stackTrace) {
       return Result.failure(
@@ -64,7 +57,7 @@ class RegisterRepositoryImpl implements RegisterRepository {
   /// `Result.failure(ErrorObj)` em caso de falha.
   Future<Result<List<RegisterEntity>, ErrorObj>> getAllRegisters() async {
     try {
-      final registers = await dataManager.getAllRegisters();
+      final List<RegisterEntity> registers = await dataManager.getAllRegisters();
       return Result.success(registers);
     } on Exception catch (error, stackTrace) {
       return Result.failure(
@@ -86,21 +79,8 @@ class RegisterRepositoryImpl implements RegisterRepository {
     required TypeRegister type,
   }) async {
     try {
-      final registers = await dataManager.getRegistersByType(type);
+      final List<RegisterEntity> registers = await dataManager.getRegistersByType(type);
       return Result.success(registers);
-    } on Exception catch (error, stackTrace) {
-      return Result.failure(
-        ErrorObj(message: error.toString(), description: stackTrace.toString()),
-      );
-    }
-  }
-
-  @override
-  Future<Result<void, ErrorObj>> removeRegister(RegisterEntity register) async {
-    try {
-      await dataManager.removeRegister(register);
-      _removals.add(register);
-      return Result.success(null);
     } on Exception catch (error, stackTrace) {
       return Result.failure(
         ErrorObj(message: error.toString(), description: stackTrace.toString()),
@@ -126,6 +106,19 @@ class RegisterRepositoryImpl implements RegisterRepository {
   }
 
   @override
+  Future<Result<void, ErrorObj>> removeRegister(RegisterEntity register) async {
+    try {
+      await dataManager.removeRegister(register);
+      _removals.add(register);
+      return Result.success(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.failure(
+        ErrorObj(message: error.toString(), description: stackTrace.toString()),
+      );
+    }
+  }
+
+  @override
   /// Remove todos os registros persistidos para o tipo informado.
   ///
   /// Parâmetros:
@@ -134,9 +127,7 @@ class RegisterRepositoryImpl implements RegisterRepository {
   /// Retorna:
   /// Um [Result] com `null` em caso de sucesso, ou `Result.failure(ErrorObj)`
   /// em caso de falha.
-  Future<Result<void, ErrorObj>> removeRegistersByType({
-    required TypeRegister type,
-  }) async {
+  Future<Result<void, ErrorObj>> removeRegistersByType({required TypeRegister type}) async {
     try {
       await dataManager.removeRegistersByType(typeRegister: type);
       return Result.success(null);

@@ -11,10 +11,10 @@ import 'package:overlay_view_logger/src/data/models/list_type_registers_model.da
 /// Esta implementação utiliza [DiskStorage] para serializar/deserializar os
 /// dados e delega o formato ao [ListTypeRegistersModel].
 final class JsonObjectDataSource implements RegisterDataSourceProvider {
-  final String _directoryPath = 'registers';
-  final String _fileName = 'registers_';
-
   const JsonObjectDataSource();
+
+  String get _directoryPath => 'registers';
+  String get _fileName => 'registers_';
 
   @override
   /// Obtém os registros persistidos para o [typeRegister] informado.
@@ -26,19 +26,15 @@ final class JsonObjectDataSource implements RegisterDataSourceProvider {
   /// Uma [ListTypeRegistersModel] com os registros do tipo. Quando o arquivo
   /// não existir, retorna uma instância equivalente com lista vazia.
   Future<ListTypeRegistersModel> getData(TypeRegister typeRegister) async {
-    final registers = await DiskStorage.readString(
+    final String? registers = await DiskStorage.readString(
       directoryPath: _getDirectoryPath(typeRegister),
       fileName: _getFileName(typeRegister),
     );
     if (registers == null) {
       return ListTypeRegistersModel(typeRegister: typeRegister);
     }
-    final mapJson = Map<String, dynamic>.from(
-      jsonDecode(registers) as Map<String, dynamic>,
-    );
-    final listRegistersModel = ListTypeRegistersModel.fromJson(
-      Map<String, dynamic>.from(mapJson),
-    );
+    final mapJson = Map<String, dynamic>.from(jsonDecode(registers) as Map<String, dynamic>);
+    final listRegistersModel = ListTypeRegistersModel.fromJson(Map<String, dynamic>.from(mapJson));
     return listRegistersModel;
   }
 

@@ -7,13 +7,6 @@ import 'package:overlay_view_logger/src/core/type_register.dart';
 /// Tem createdAt, pois é gerado pelo sistema
 /// Tem title, description, tag, typeObject, typeRegister
 class RegisterEntity {
-  final String title;
-  final String description;
-  final String tag;
-  final String typeObject;
-  final TypeRegister typeRegister;
-  final DateTime createdAt;
-
   RegisterEntity({
     required this.title,
     required this.description,
@@ -22,6 +15,13 @@ class RegisterEntity {
     required this.typeRegister,
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
+
+  final String title;
+  final String description;
+  final String tag;
+  final String typeObject;
+  final TypeRegister typeRegister;
+  final DateTime createdAt;
 
   @override
   String toString() {

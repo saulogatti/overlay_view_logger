@@ -12,12 +12,6 @@ part 'list_type_registers_model.g.dart';
 /// para adicionar/remover registros e serializar o estado.
 @JsonSerializable(explicitToJson: true)
 class ListTypeRegistersModel {
-  /// Lista de registros.
-  final List<RegisterModel> _listRegisters;
-
-  /// Tipo de registro.
-  final TypeRegister _typeRegister;
-
   /// Cria uma instância para o [typeRegister] informado.
   ///
   /// Parâmetros:
@@ -25,11 +19,9 @@ class ListTypeRegistersModel {
   ///   [TypeRegister.debug].
   /// - `listRegisters`: lista inicial de registros. Quando omitida, inicia
   ///   vazia.
-  ListTypeRegistersModel({
-    TypeRegister? typeRegister,
-    List<RegisterModel>? listRegisters,
-  }) : _listRegisters = listRegisters ?? [],
-       _typeRegister = typeRegister ?? TypeRegister.debug;
+  ListTypeRegistersModel({TypeRegister? typeRegister, List<RegisterModel>? listRegisters})
+    : _listRegisters = listRegisters ?? [],
+      _typeRegister = typeRegister ?? TypeRegister.debug;
 
   /// Cria uma instância a partir do JSON serializado.
   ///
@@ -41,12 +33,17 @@ class ListTypeRegistersModel {
   factory ListTypeRegistersModel.fromJson(Map<String, dynamic> json) =>
       _$ListTypeRegistersModelFromJson(json);
 
+  /// Lista de registros.
+  final List<RegisterModel> _listRegisters;
+
+  /// Tipo de registro.
+  final TypeRegister _typeRegister;
+
   /// Retorna uma visão imutável da lista de registros.
   ///
   /// Retorna:
   /// Uma [UnmodifiableListView] para evitar mutações externas.
-  UnmodifiableListView<RegisterModel> get listRegisters =>
-      UnmodifiableListView(_listRegisters);
+  UnmodifiableListView<RegisterModel> get listRegisters => UnmodifiableListView(_listRegisters);
 
   /// Retorna o tipo associado à lista.
   TypeRegister get typeRegister => _typeRegister;

@@ -1,8 +1,4 @@
 final class DiskStorageError implements Exception {
-  final String message;
-  final DiskStorageErrorEnum errorEnum;
-  final StackTrace stackTrace;
-
   /// Exceção lançada para indicar erros relacionados à persistência de arquivos em disco.
   ///
   /// Utilize [DiskStorageError] para capturar e tratar falhas nas operações de leitura, escrita,
@@ -16,9 +12,13 @@ final class DiskStorageError implements Exception {
     required this.stackTrace,
   });
 
+  final String message;
+  final DiskStorageErrorEnum errorEnum;
+  final StackTrace stackTrace;
+
   @override
   String toString() {
-    return 'DiskStorageErrors: $message - $errorEnum - ${stackTrace.toString()}';
+    return 'DiskStorageErrors: $message - $errorEnum - $stackTrace';
   }
 }
 

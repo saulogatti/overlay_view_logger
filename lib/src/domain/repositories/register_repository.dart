@@ -15,6 +15,9 @@ abstract interface class RegisterRepository {
     required TypeRegister type,
   });
 
+  /// Notifica as listas abertas após a exclusão de uma ocorrência.
+  Stream<RegisterEntity> get removedRegisters;
+
   /// Exclui apenas a ocorrência selecionada em uma consulta do repositório.
   Future<Result<void, ErrorObj>> removeRegister(RegisterEntity register);
 

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 
 extension RegistryExtension on RegisterEntity {
   Color get color {

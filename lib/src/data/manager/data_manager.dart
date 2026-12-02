@@ -1,8 +1,8 @@
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/data/datasource/register_datasource_provider.dart';
 import 'package:overlay_view_logger/src/data/models/list_type_registers_model.dart';
 import 'package:overlay_view_logger/src/data/models/register_model.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 
 /// Gerencia a persistência e o cache de registros por [TypeRegister].
 ///

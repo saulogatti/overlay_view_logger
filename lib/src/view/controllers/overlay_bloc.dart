@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:overlay_view_logger/src/core/errors/error_obj.dart';
-import 'package:overlay_view_logger/src/core/result/result_obj.dart';
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
 import 'package:overlay_view_logger/src/domain/repositories/register_repository.dart';
+import 'package:overlay_view_logger/src/domain/result/error_obj.dart';
+import 'package:overlay_view_logger/src/domain/result/result_obj.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 import 'package:overlay_view_logger/src/view/controllers/overlay_bloc_state.dart';
 
 /// {@category controllers}

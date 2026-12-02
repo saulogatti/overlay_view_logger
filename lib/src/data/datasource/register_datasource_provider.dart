@@ -1,5 +1,5 @@
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/data/models/list_type_registers_model.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 
 /// Fonte de dados de registros por [TypeRegister].
 ///

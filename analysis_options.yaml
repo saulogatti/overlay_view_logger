@@ -1,6 +1,15 @@
 include: package:flutter_lints/flutter.yaml
 formatter:
   page_width: 100
+# plugins:
+#   clean_arch_lint:
+#     version: ^3.2.0
+#     diagnostics:
+#       no_data_dependencies: false
+#       domain_only_depends_on_itself: false
+#       no_screens_dependencies: false
+#       core_independent: false
+#       allow_third_party_packages_in_domain: false
 analyzer:
   language:
     strict-casts: true

@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 import 'package:overlay_view_logger/src/view/controllers/overlay_bloc.dart';
 import 'package:overlay_view_logger/src/view/controllers/overlay_bloc_state.dart';
 import 'package:overlay_view_logger/src/view/widgets/list_widget.dart';

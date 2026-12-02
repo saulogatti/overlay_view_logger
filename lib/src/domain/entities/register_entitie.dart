@@ -1,4 +1,4 @@
-import 'package:overlay_view_logger/src/core/type_register.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 
 /// {@category domain_data}
 /// Entidade de registro

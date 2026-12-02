@@ -1,7 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:overlay_view_logger/src/core/type_register.dart';
-
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 
 part 'register_model.g.dart';
 

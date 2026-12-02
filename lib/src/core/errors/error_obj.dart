@@ -1,8 +1,8 @@
 final class ErrorObj implements Exception {
+  ErrorObj({required this.message, required this.description});
+
   final String message;
   final String description;
-
-  ErrorObj({required this.message, required this.description});
 
   @override
   String toString() {

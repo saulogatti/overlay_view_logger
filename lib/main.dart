@@ -1,24 +1,36 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:overlay_view_logger/overlay_register.dart';
 
 void main() {
   runApp(const MainApp());
 }
 
+/// Página inicial do exemplo, com acesso à lista completa de registros.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
-class MainApp extends StatelessWidget {
+/// Widget raiz do app, responsável por configurar tema e navegação.
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  final _logNavigation = LogOverlayNavigation();
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorObservers: [_logNavigation],
       themeMode: ThemeMode.dark,
       home: const HomePage(),
       darkTheme: ThemeData.dark(useMaterial3: true),
+      builder: _logNavigation.build,
     );
   }
 }
@@ -31,21 +43,18 @@ class _HomePageState extends State<HomePage> {
         title: const Text('Custom Log Widget'),
         actions: [
           IconButton(
+            tooltip: 'Ver todos os registros',
             onPressed: () {
-              final Size size = MediaQuery.of(context).size;
-              OverlayAppViewManager.showOverlayAppView(
-                context,
-                size.width,
-                size.height / 2,
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (context) => Scaffold(
+                    appBar: AppBar(title: const Text('Registros')),
+                    body: const OverlayAppView(),
+                  ),
+                ),
               );
             },
-            icon: const Icon(Icons.add),
-          ),
-          IconButton(
-            onPressed: () {
-              OverlayAppViewManager.removeOverlayAppView(context);
-            },
-            icon: const Icon(Icons.remove),
+            icon: const Icon(Icons.article_outlined),
           ),
         ],
       ),

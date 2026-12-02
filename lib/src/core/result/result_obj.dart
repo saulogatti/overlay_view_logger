@@ -1,6 +1,6 @@
 final class Failure<S, F> extends Result<S, F> {
-  final F error;
   const Failure(this.error);
+  final F error;
   @override
   String toString() {
     return 'Failure(error: $error)';
@@ -53,15 +53,11 @@ sealed class Result<S, F> {
   /// Alias semântico para [fold], mantido por legibilidade e familiaridade
   /// com APIs de pattern matching (por exemplo, `when` em outras linguagens).
   /// Útil especialmente em Widgets/Blocs; em código novo, prefira usar [fold].
-  T when<T extends Object>(
-    T Function(S value) onSuccess,
-    T Function(F error) onFailure,
-  ) => fold<T>(onSuccess: onSuccess, onFailure: onFailure);
+  T when<T extends Object>(T Function(S value) onSuccess, T Function(F error) onFailure) =>
+      fold<T>(onSuccess: onSuccess, onFailure: onFailure);
 
   /// Utilitário estático para envolver chamadas perigosas (try-catch)
-  static Future<Result<T, Exception>> guard<T extends Object>(
-    Future<T> Function() block,
-  ) async {
+  static Future<Result<T, Exception>> guard<T extends Object>(Future<T> Function() block) async {
     try {
       return Result<T, Exception>.success(await block());
     } on Exception catch (e) {
@@ -81,9 +77,7 @@ sealed class Result<S, F> {
   ///  return await fetchData();
   /// });
   /// ```
-  static Future<Result<T, F>> resultAsync<T, F extends Object>(
-    Future<T> Function() action,
-  ) async {
+  static Future<Result<T, F>> resultAsync<T, F extends Object>(Future<T> Function() action) async {
     try {
       final T value = await action();
       return Result<T, F>.success(value);
@@ -94,8 +88,8 @@ sealed class Result<S, F> {
 }
 
 final class Success<S, F> extends Result<S, F> {
-  final S value;
   const Success(this.value);
+  final S value;
   @override
   String toString() {
     return 'Success(value: $value)';
@@ -104,35 +98,27 @@ final class Success<S, F> extends Result<S, F> {
 
 extension ResultExtension<S, F> on Result<S, F> {
   /// Flat maps a [Result] to a new [Result] with a different success type.
-  Result<R, F> flatMap<R extends Object>(
-    Result<R, F> Function(S value) mapper,
-  ) {
-    return fold<Result<R, F>>(
-      onSuccess: mapper,
-      onFailure: (error) => Result<R, F>.failure(error),
-    );
+  Result<R, F> flatMap<R extends Object>(Result<R, F> Function(S value) mapper) {
+    return fold<Result<R, F>>(onSuccess: mapper, onFailure: Result<R, F>.failure);
   }
 
   /// Flat maps a [Result] to a new [Result] with a different error type.
   Result<S, R> flatMapError<R>(Result<S, R> Function(F error) mapper) {
-    return fold(
-      onSuccess: (value) => Result<S, R>.success(value),
-      onFailure: (error) => mapper(error),
-    );
+    return fold(onSuccess: Result<S, R>.success, onFailure: (error) => mapper(error));
   }
 
   /// Maps a [Result] to a new [Result] with a different success type.
   Result<R, F> map<R extends Object>(R Function(S value) mapper) {
     return fold(
       onSuccess: (value) => Result<R, F>.success(mapper(value)),
-      onFailure: (error) => Result<R, F>.failure(error),
+      onFailure: Result<R, F>.failure,
     );
   }
 
   /// Maps a [Result] to a new [Result] with a different error type.
   Result<S, R> mapError<R>(R Function(F error) mapper) {
     return fold(
-      onSuccess: (value) => Result<S, R>.success(value),
+      onSuccess: Result<S, R>.success,
       onFailure: (error) => Result<S, R>.failure(mapper(error)),
     );
   }

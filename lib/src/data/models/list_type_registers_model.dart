@@ -19,7 +19,7 @@ class ListTypeRegistersModel {
   ///   [TypeRegister.debug].
   /// - `listRegisters`: lista inicial de registros. Quando omitida, inicia
   ///   vazia.
-  ListTypeRegistersModel({TypeRegister? typeRegister, List<RegisterModel>? listRegisters})
+  new({TypeRegister? typeRegister, List<RegisterModel>? listRegisters})
     : _listRegisters = listRegisters ?? [],
       _typeRegister = typeRegister ?? TypeRegister.debug;
 
@@ -30,7 +30,7 @@ class ListTypeRegistersModel {
   ///
   /// Retorna:
   /// Uma instância de [ListTypeRegistersModel] equivalente.
-  factory ListTypeRegistersModel.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$ListTypeRegistersModelFromJson(json);
 
   /// Lista de registros.

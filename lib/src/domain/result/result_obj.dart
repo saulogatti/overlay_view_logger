@@ -1,5 +1,5 @@
 final class Failure<S, F> extends Result<S, F> {
-  const Failure(this.error);
+  const new(this.error);
   final F error;
   @override
   String toString() {
@@ -13,13 +13,13 @@ final class Failure<S, F> extends Result<S, F> {
 /// [S] é o tipo de sucesso [Success.value].
 /// [F] é o tipo de falha [Failure.error].
 sealed class Result<S, F> {
-  const Result();
+  const new();
 
   /// Cria um resultado de Falha
-  factory Result.failure(F failure) = Failure<S, F>;
+  factory failure(F failure) = Failure<S, F>;
 
   /// Cria um resultado de Sucesso
-  factory Result.success(S value) = Success<S, F>;
+  factory success(S value) = Success<S, F>;
 
   /// Retorna o erro ou null se for sucesso
   F? get failureOrNull => isFailure ? (this as Failure<S, F>).error : null;
@@ -88,7 +88,7 @@ sealed class Result<S, F> {
 }
 
 final class Success<S, F> extends Result<S, F> {
-  const Success(this.value);
+  const new(this.value);
   final S value;
   @override
   String toString() {

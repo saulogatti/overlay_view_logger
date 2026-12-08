@@ -12,7 +12,7 @@ import 'package:overlay_view_logger/src/view/controllers/overlay_bloc_state.dart
 /// Controller de estados do overlay: busca registros no repositório e emite
 /// loading/success/error para a camada de visão.
 class OverlayBloc extends Cubit<OverlayBlocState> {
-  OverlayBloc({required RegisterRepository registerRepository})
+  new({required RegisterRepository registerRepository})
     : super(const OverlayBlocState.initial()) {
     _registerRepository = registerRepository;
     _removals = registerRepository.removedRegisters.listen(_onRemoved);

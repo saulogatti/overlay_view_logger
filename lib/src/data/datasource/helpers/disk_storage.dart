@@ -16,7 +16,7 @@ import 'package:path/path.dart' as path;
 ///   lançar [DiskStorageError] (ou retornar `null`, quando aplicável).
 /// - Verifique permissões necessárias antes de executar as operações.
 final class DiskStorage {
-  DiskStorage._();
+  new _();
 
   /// Remove um arquivo do disco caso ele exista.
   ///

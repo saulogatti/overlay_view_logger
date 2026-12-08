@@ -7,7 +7,7 @@ import 'package:overlay_view_logger/src/domain/type_register.dart';
 /// Tem createdAt, pois é gerado pelo sistema
 /// Tem title, description, tag, typeObject, typeRegister
 class RegisterEntity {
-  RegisterEntity({
+  new({
     required this.title,
     required this.description,
     required this.tag,

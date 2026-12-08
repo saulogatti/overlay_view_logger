@@ -6,7 +6,7 @@ import 'package:overlay_view_logger/src/view/extensions/registry_extension.dart'
 import 'package:overlay_view_logger/src/view/register_details_view.dart';
 
 class CardWidget extends StatelessWidget {
-  const CardWidget({required this.register, super.key});
+  const new({required this.register, super.key});
   final RegisterEntity register;
 
   @override

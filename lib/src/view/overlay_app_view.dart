@@ -7,7 +7,7 @@ import 'package:overlay_view_logger/src/view/overlay_base_view.dart';
 /// {@category ui}
 /// Widget do overlay que injeta o `OverlayBloc` e renderiza a visão base.
 class OverlayAppView extends StatelessWidget {
-  const OverlayAppView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

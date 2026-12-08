@@ -9,7 +9,7 @@ import 'package:overlay_view_logger/src/domain/type_register.dart';
 final class MemoryObjectDataSource implements RegisterDataSourceProvider {
   /// Cria uma instância inicializando listas vazias para todos os valores de
   /// [TypeRegister].
-  MemoryObjectDataSource() {
+  new() {
     _mapTypeRegisters = <TypeRegister, ListTypeRegistersModel>{};
     for (final TypeRegister typeRegister in TypeRegister.values) {
       _mapTypeRegisters[typeRegister] = ListTypeRegistersModel(typeRegister: typeRegister);

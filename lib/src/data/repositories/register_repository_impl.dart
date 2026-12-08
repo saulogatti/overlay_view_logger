@@ -16,11 +16,11 @@ import 'package:overlay_view_logger/src/domain/type_register.dart';
 ///
 /// {@category controllers}
 class RegisterRepositoryImpl implements RegisterRepository {
-  factory RegisterRepositoryImpl() {
+  factory() {
     _instance ??= RegisterRepositoryImpl._internal();
     return _instance!;
   }
-  RegisterRepositoryImpl._internal();
+  new _internal();
   static RegisterRepositoryImpl? _instance;
 
   final _removals = StreamController<RegisterEntity>.broadcast(sync: true);

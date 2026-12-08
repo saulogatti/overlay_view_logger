@@ -7,7 +7,7 @@ import 'package:overlay_view_logger/src/view/controllers/overlay_bloc_state.dart
 import 'package:overlay_view_logger/src/view/widgets/list_widget.dart';
 
 class OverlayBaseView extends StatefulWidget {
-  const OverlayBaseView({super.key});
+  const new({super.key});
 
   @override
   State<OverlayBaseView> createState() => _OverlayBaseViewState();

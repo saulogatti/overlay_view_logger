@@ -11,7 +11,7 @@ import 'package:overlay_view_logger/src/domain/type_register.dart';
 /// Esta implementação utiliza [DiskStorage] para serializar/deserializar os
 /// dados e delega o formato ao [ListTypeRegistersModel].
 final class JsonObjectDataSource implements RegisterDataSourceProvider {
-  const JsonObjectDataSource();
+  const new();
 
   String get _directoryPath => 'registers';
   String get _fileName => 'registers_';

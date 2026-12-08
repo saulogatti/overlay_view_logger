@@ -10,7 +10,7 @@ import 'package:overlay_view_logger/src/domain/type_register.dart';
 /// e mantém um mapa em memória para reduzir leituras repetidas.
 class DataManager {
   /// Cria um [DataManager] usando o [registerProvider] como fonte de dados.
-  DataManager({required this.registerProvider});
+  new({required this.registerProvider});
 
   final RegisterDataSourceProvider registerProvider;
 

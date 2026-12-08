@@ -8,9 +8,9 @@ part 'overlay_bloc_state.freezed.dart';
 /// Estados emitidos pelo `OverlayBloc` durante as operações do overlay.
 @freezed
 sealed class OverlayBlocState with _$OverlayBlocState {
-  const factory OverlayBlocState.error({required ErrorObj error}) = OverlayBlocStateError;
-  const factory OverlayBlocState.initial() = OverlayBlocStateInitial;
-  const factory OverlayBlocState.loading() = OverlayBlocStateLoading;
-  const factory OverlayBlocState.success({required List<RegisterEntity> registers}) =
+  const factory error({required ErrorObj error}) = OverlayBlocStateError;
+  const factory initial() = OverlayBlocStateInitial;
+  const factory loading() = OverlayBlocStateLoading;
+  const factory success({required List<RegisterEntity> registers}) =
       OverlayBlocStateSuccess;
 }

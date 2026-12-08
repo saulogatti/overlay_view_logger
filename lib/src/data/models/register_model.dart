@@ -10,7 +10,7 @@ part 'register_model.g.dart';
 /// [RegisterModel.fromEntity] e [RegisterModel.toEntity].
 @JsonSerializable()
 class RegisterModel extends RegisterEntity {
-  RegisterModel({
+  new({
     required super.title,
     required super.description,
     required super.tag,
@@ -26,7 +26,7 @@ class RegisterModel extends RegisterEntity {
   ///
   /// Retorna:
   /// Instância de [RegisterModel] equivalente.
-  factory RegisterModel.fromEntity(RegisterEntity register) => RegisterModel(
+  factory fromEntity(RegisterEntity register) => RegisterModel(
     title: register.title,
     description: register.description,
     tag: register.tag,
@@ -42,7 +42,7 @@ class RegisterModel extends RegisterEntity {
   ///
   /// Retorna:
   /// Um [RegisterModel] instanciado a partir do JSON.
-  factory RegisterModel.fromJson(Map<String, dynamic> json) => _$RegisterModelFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$RegisterModelFromJson(json);
 
   /// Converte este [RegisterModel] em um mapa JSON.
   Map<String, dynamic> toJson() => _$RegisterModelToJson(this);

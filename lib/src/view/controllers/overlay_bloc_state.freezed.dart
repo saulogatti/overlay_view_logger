@@ -31,7 +31,10 @@ mixin _$OverlayBlocState {
 
 /// @nodoc
 class $OverlayBlocStateCopyWith<$Res> {
-  $OverlayBlocStateCopyWith(OverlayBlocState _, $Res Function(OverlayBlocState) __);
+  $OverlayBlocStateCopyWith(
+    OverlayBlocState _,
+    $Res Function(OverlayBlocState) __,
+  );
 }
 
 /// Adds pattern-matching-related methods to [OverlayBlocState].
@@ -253,7 +256,10 @@ class OverlayBlocStateError implements OverlayBlocState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $OverlayBlocStateErrorCopyWith<OverlayBlocStateError> get copyWith =>
-      _$OverlayBlocStateErrorCopyWithImpl<OverlayBlocStateError>(this, _$identity);
+      _$OverlayBlocStateErrorCopyWithImpl<OverlayBlocStateError>(
+        this,
+        _$identity,
+      );
 
   @override
   bool operator ==(Object other) {
@@ -286,7 +292,8 @@ abstract mixin class $OverlayBlocStateErrorCopyWith<$Res>
 }
 
 /// @nodoc
-class _$OverlayBlocStateErrorCopyWithImpl<$Res> implements $OverlayBlocStateErrorCopyWith<$Res> {
+class _$OverlayBlocStateErrorCopyWithImpl<$Res>
+    implements $OverlayBlocStateErrorCopyWith<$Res> {
   _$OverlayBlocStateErrorCopyWithImpl(this._self, this._then);
 
   final OverlayBlocStateError _self;
@@ -350,7 +357,8 @@ class OverlayBlocStateLoading implements OverlayBlocState {
 /// @nodoc
 
 class OverlayBlocStateSuccess implements OverlayBlocState {
-  const OverlayBlocStateSuccess({required List<RegisterEntity> registers}) : _registers = registers;
+  const OverlayBlocStateSuccess({required List<RegisterEntity> registers})
+    : _registers = registers;
 
   final List<RegisterEntity> _registers;
   List<RegisterEntity> get registers {
@@ -364,7 +372,10 @@ class OverlayBlocStateSuccess implements OverlayBlocState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $OverlayBlocStateSuccessCopyWith<OverlayBlocStateSuccess> get copyWith =>
-      _$OverlayBlocStateSuccessCopyWithImpl<OverlayBlocStateSuccess>(this, _$identity);
+      _$OverlayBlocStateSuccessCopyWithImpl<OverlayBlocStateSuccess>(
+        this,
+        _$identity,
+      );
 
   @override
   bool operator ==(Object other) {
@@ -376,7 +387,10 @@ class OverlayBlocStateSuccess implements OverlayBlocState {
 
   @override
   int get hashCode {
-    return Object.hash(runtimeType, const DeepCollectionEquality().hash(_registers));
+    return Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_registers),
+    );
   }
 
   @override

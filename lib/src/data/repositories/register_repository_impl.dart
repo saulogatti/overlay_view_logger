@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:overlay_view_logger/src/data/datasource/drivers/memory_object_data_source.dart';
+import 'package:overlay_view_logger/src/data/datasource/drivers/json_object_datasource.dart';
 import 'package:overlay_view_logger/src/data/manager/data_manager.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
 import 'package:overlay_view_logger/src/domain/repositories/register_repository.dart';
@@ -24,7 +24,7 @@ class RegisterRepositoryImpl implements RegisterRepository {
   static RegisterRepositoryImpl? _instance;
 
   final _removals = StreamController<RegisterEntity>.broadcast(sync: true);
-  final DataManager dataManager = DataManager(registerProvider: MemoryObjectDataSource());
+  final DataManager dataManager = DataManager(registerProvider: const JsonObjectDataSource());
 
   @override
   Stream<RegisterEntity> get removedRegisters => _removals.stream;

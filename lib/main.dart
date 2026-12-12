@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:overlay_view_logger/overlay_register.dart';
+import 'package:overlay_view_logger/src/view/overlay_box_view.dart';
 
 void main() {
   runApp(const MainApp());
@@ -31,16 +32,18 @@ class _HomePageState extends State<HomePage> {
           IconButton(
             tooltip: 'Ver todos os registros',
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (context) => Scaffold(
-                    appBar: AppBar(title: const Text('Registros')),
-                    body: const OverlayAppView(),
-                  ),
-                ),
-              );
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (context) => const OverlayAppView()));
             },
             icon: const Icon(Icons.article_outlined),
+          ),
+          IconButton(
+            tooltip: 'Mostrar overlay',
+            onPressed: () {
+              final Size size = MediaQuery.of(context).size;
+              OverlayBoxView.showOverlayAppView(context, size.width, size.height / 2);
+            },
+            icon: const Icon(Icons.add),
           ),
         ],
       ),

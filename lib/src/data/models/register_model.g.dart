@@ -17,7 +17,10 @@ RegisterModel _$RegisterModelFromJson(Map<String, dynamic> json) =>
         description: $checkedConvert('description', (v) => v as String),
         tag: $checkedConvert('tag', (v) => v as String),
         typeObject: $checkedConvert('typeObject', (v) => v as String),
-        typeRegister: $checkedConvert('typeRegister', (v) => $enumDecode(_$TypeRegisterEnumMap, v)),
+        typeRegister: $checkedConvert(
+          'typeRegister',
+          (v) => $enumDecode(_$TypeRegisterEnumMap, v),
+        ),
         createdAt: $checkedConvert(
           'createdAt',
           (v) => v == null ? null : DateTime.parse(v as String),
@@ -26,14 +29,15 @@ RegisterModel _$RegisterModelFromJson(Map<String, dynamic> json) =>
       return val;
     });
 
-Map<String, dynamic> _$RegisterModelToJson(RegisterModel instance) => <String, dynamic>{
-  'title': instance.title,
-  'description': instance.description,
-  'tag': instance.tag,
-  'typeObject': instance.typeObject,
-  'typeRegister': _$TypeRegisterEnumMap[instance.typeRegister]!,
-  'createdAt': instance.createdAt.toIso8601String(),
-};
+Map<String, dynamic> _$RegisterModelToJson(RegisterModel instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'description': instance.description,
+      'tag': instance.tag,
+      'typeObject': instance.typeObject,
+      'typeRegister': _$TypeRegisterEnumMap[instance.typeRegister]!,
+      'createdAt': instance.createdAt.toIso8601String(),
+    };
 
 const _$TypeRegisterEnumMap = {
   TypeRegister.debug: 'debug',

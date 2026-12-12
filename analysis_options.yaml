@@ -1,6 +1,15 @@
 include: package:flutter_lints/flutter.yaml
 formatter:
   page_width: 100
+# plugins:
+#   clean_arch_lint:
+#     version: ^3.2.0
+#     diagnostics:
+#       no_data_dependencies: false
+#       domain_only_depends_on_itself: false
+#       no_screens_dependencies: false
+#       core_independent: false
+#       allow_third_party_packages_in_domain: false
 analyzer:
   language:
     strict-casts: true
@@ -92,9 +101,13 @@ analyzer:
     no_runtimetype_tostring: ignore
     specify_nonobvious_property_types: ignore
     inference_failure_on_instance_creation: ignore
+    unnecessary_primary_constructor_body: warning
+    unnecessary_const_in_enum_constructor: warning
 
 linter:
   rules:
+    - unnecessary_const_in_enum_constructor
+    - unnecessary_type_name_in_constructor
     # ===========================================================================
     # Segurança e robustez
     # ===========================================================================
@@ -324,7 +337,7 @@ linter:
     - use_super_parameters
     - use_test_throws_matchers
     - use_truncating_division
-
+    - unnecessary_primary_constructor_body
     # ===========================================================================
     # Fora de propósito (ligue no projeto se fizer sentido)
     # ===========================================================================

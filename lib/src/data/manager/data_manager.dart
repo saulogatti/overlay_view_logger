@@ -1,8 +1,8 @@
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/data/datasource/register_datasource_provider.dart';
 import 'package:overlay_view_logger/src/data/models/list_type_registers_model.dart';
 import 'package:overlay_view_logger/src/data/models/register_model.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 
 /// Gerencia a persistência e o cache de registros por [TypeRegister].
 ///
@@ -10,7 +10,7 @@ import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
 /// e mantém um mapa em memória para reduzir leituras repetidas.
 class DataManager {
   /// Cria um [DataManager] usando o [registerProvider] como fonte de dados.
-  DataManager({required this.registerProvider});
+  new({required this.registerProvider});
 
   final RegisterDataSourceProvider registerProvider;
 
@@ -90,6 +90,10 @@ class DataManager {
     _mapTypeRegisters.remove(typeRegister);
     await registerProvider.saveData(ListTypeRegistersModel(typeRegister: typeRegister));
   });
+
+  Future<bool> shareRegisters(TypeRegister type) async {
+    return await registerProvider.shareData(type);
+  }
 
   Future<ListTypeRegistersModel> _getTypeRegisters(TypeRegister typeRegister) async {
     if (_mapTypeRegisters.containsKey(typeRegister)) {

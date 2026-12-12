@@ -3,7 +3,7 @@ import 'package:overlay_view_logger/overlay_register.dart';
 import 'package:overlay_view_logger/src/view/extensions/registry_extension.dart';
 
 class RegisterDetailsView extends StatelessWidget {
-  const RegisterDetailsView({required this.register, super.key});
+  const new({required this.register, super.key});
 
   final RegisterEntity register;
 
@@ -28,7 +28,7 @@ class RegisterDetailsView extends StatelessWidget {
 }
 
 class _DetailItem extends StatelessWidget {
-  const _DetailItem({required this.label, required this.value});
+  const new({required this.label, required this.value});
 
   final String label;
   final String value;

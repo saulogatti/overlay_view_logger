@@ -1,6 +1,9 @@
-import 'package:overlay_view_logger/src/core/type_register.dart';
+import 'dart:convert';
+
 import 'package:overlay_view_logger/src/data/datasource/register_datasource_provider.dart';
 import 'package:overlay_view_logger/src/data/models/list_type_registers_model.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Fonte de dados em memória para registros por [TypeRegister].
 ///
@@ -9,7 +12,7 @@ import 'package:overlay_view_logger/src/data/models/list_type_registers_model.da
 final class MemoryObjectDataSource implements RegisterDataSourceProvider {
   /// Cria uma instância inicializando listas vazias para todos os valores de
   /// [TypeRegister].
-  MemoryObjectDataSource() {
+  new() {
     _mapTypeRegisters = <TypeRegister, ListTypeRegistersModel>{};
     for (final TypeRegister typeRegister in TypeRegister.values) {
       _mapTypeRegisters[typeRegister] = ListTypeRegistersModel(typeRegister: typeRegister);
@@ -43,5 +46,13 @@ final class MemoryObjectDataSource implements RegisterDataSourceProvider {
   /// Um [Future] concluído quando a gravação em memória terminar.
   Future<void> saveData(ListTypeRegistersModel data) async {
     _mapTypeRegisters[data.typeRegister] = data;
+  }
+
+  @override
+  Future<bool> shareData(TypeRegister type) async {
+    final ListTypeRegistersModel data = await getData(type);
+    final String json = jsonEncode(data.toJson());
+    await SharePlus.instance.share(ShareParams(text: json));
+    return true;
   }
 }

@@ -16,7 +16,7 @@ import 'package:path/path.dart' as path;
 ///   lançar [DiskStorageError] (ou retornar `null`, quando aplicável).
 /// - Verifique permissões necessárias antes de executar as operações.
 final class DiskStorage {
-  DiskStorage._();
+  new _();
 
   /// Remove um arquivo do disco caso ele exista.
   ///
@@ -28,7 +28,7 @@ final class DiskStorage {
   /// Se os parâmetros forem inválidos, este método pode lançar
   /// [DiskStorageError].
   static Future<void> deleteFile({required String directoryPath, required String fileName}) async {
-    final file = File(_getFilePath(directoryPath, fileName));
+    final file = File(getFilePath(directoryPath, fileName));
     if (file.existsSync()) {
       await file.delete();
     }
@@ -87,7 +87,7 @@ final class DiskStorage {
   /// Se os parâmetros forem inválidos, este método pode lançar
   /// [DiskStorageError].
   static Future<bool> fileExists({required String directoryPath, required String fileName}) async {
-    return File(_getFilePath(directoryPath, fileName)).existsSync();
+    return File(getFilePath(directoryPath, fileName)).existsSync();
   }
 
   /// Lê o conteúdo de um arquivo de texto.
@@ -106,7 +106,7 @@ final class DiskStorage {
     required String directoryPath,
     required String fileName,
   }) async {
-    final file = File(_getFilePath(directoryPath, fileName));
+    final file = File(getFilePath(directoryPath, fileName));
     if (!file.existsSync()) {
       return null;
     }
@@ -146,7 +146,7 @@ final class DiskStorage {
     bool append = false,
   }) async {
     await ensureDirectoryExists(directoryPath);
-    final file = File(_getFilePath(directoryPath, fileName));
+    final file = File(getFilePath(directoryPath, fileName));
     await file.writeAsString(content, mode: append ? FileMode.append : FileMode.write, flush: true);
   }
 
@@ -163,7 +163,7 @@ final class DiskStorage {
   /// Este método valida o `fileName` (por exemplo, presença de extensão) e o
   /// `directoryPath`, e pode lançar [DiskStorageError] em caso de parâmetros
   /// inválidos.
-  static String _getFilePath(String directoryPath, String fileName) {
+  static String getFilePath(String directoryPath, String fileName) {
     if (fileName.isEmpty) {
       throw DiskStorageError(
         message: 'nome do arquivo está vazio',

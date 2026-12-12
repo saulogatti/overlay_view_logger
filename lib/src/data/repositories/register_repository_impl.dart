@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:overlay_view_logger/src/core/errors/error_obj.dart';
-import 'package:overlay_view_logger/src/core/result/result_obj.dart';
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/data/datasource/drivers/memory_object_data_source.dart';
 import 'package:overlay_view_logger/src/data/manager/data_manager.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
 import 'package:overlay_view_logger/src/domain/repositories/register_repository.dart';
+import 'package:overlay_view_logger/src/domain/result/error_obj.dart';
+import 'package:overlay_view_logger/src/domain/result/result_obj.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 
 /// Repositório que persiste e consulta [RegisterEntity] usando [DataManager].
 ///
@@ -16,11 +16,11 @@ import 'package:overlay_view_logger/src/domain/repositories/register_repository.
 ///
 /// {@category controllers}
 class RegisterRepositoryImpl implements RegisterRepository {
-  factory RegisterRepositoryImpl() {
+  factory() {
     _instance ??= RegisterRepositoryImpl._internal();
     return _instance!;
   }
-  RegisterRepositoryImpl._internal();
+  new _internal();
   static RegisterRepositoryImpl? _instance;
 
   final _removals = StreamController<RegisterEntity>.broadcast(sync: true);
@@ -131,6 +131,18 @@ class RegisterRepositoryImpl implements RegisterRepository {
     try {
       await dataManager.removeRegistersByType(typeRegister: type);
       return Result.success(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.failure(
+        ErrorObj(message: error.toString(), description: stackTrace.toString()),
+      );
+    }
+  }
+
+  @override
+  Future<Result<bool, ErrorObj>> shareRegisters({required TypeRegister type}) async {
+    try {
+      await dataManager.shareRegisters(type);
+      return Result.success(true);
     } on Exception catch (error, stackTrace) {
       return Result.failure(
         ErrorObj(message: error.toString(), description: stackTrace.toString()),

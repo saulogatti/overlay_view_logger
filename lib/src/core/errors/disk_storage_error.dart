@@ -6,7 +6,7 @@ final class DiskStorageError implements Exception {
   ///
   /// Cada erro é especificado pelo tipo [DiskStorageErrorEnum] e pode conter uma mensagem
   /// explicativa e o [StackTrace] do momento da exceção.
-  const DiskStorageError({
+  const new({
     required this.message,
     required this.errorEnum,
     required this.stackTrace,

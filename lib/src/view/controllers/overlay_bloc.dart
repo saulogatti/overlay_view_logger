@@ -1,19 +1,18 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:overlay_view_logger/src/core/errors/error_obj.dart';
-import 'package:overlay_view_logger/src/core/result/result_obj.dart';
-import 'package:overlay_view_logger/src/core/type_register.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
 import 'package:overlay_view_logger/src/domain/repositories/register_repository.dart';
+import 'package:overlay_view_logger/src/domain/result/error_obj.dart';
+import 'package:overlay_view_logger/src/domain/result/result_obj.dart';
+import 'package:overlay_view_logger/src/domain/type_register.dart';
 import 'package:overlay_view_logger/src/view/controllers/overlay_bloc_state.dart';
 
 /// {@category controllers}
 /// Controller de estados do overlay: busca registros no repositório e emite
 /// loading/success/error para a camada de visão.
 class OverlayBloc extends Cubit<OverlayBlocState> {
-  OverlayBloc({required RegisterRepository registerRepository})
-    : super(const OverlayBlocState.initial()) {
+  new({required RegisterRepository registerRepository}) : super(const OverlayBlocState.initial()) {
     _registerRepository = registerRepository;
     _removals = registerRepository.removedRegisters.listen(_onRemoved);
   }
@@ -98,6 +97,14 @@ class OverlayBloc extends Cubit<OverlayBlocState> {
 
     result.fold(
       onSuccess: (success) => _getAll(),
+      onFailure: (error) => emit(OverlayBlocState.error(error: error)),
+    );
+  }
+
+  Future<void> shareRegisters(TypeRegister type) async {
+    final Result<bool, ErrorObj> result = await _registerRepository.shareRegisters(type: type);
+    result.fold(
+      onSuccess: (success) => success ? _registerRepository.shareRegisters(type: type) : null,
       onFailure: (error) => emit(OverlayBlocState.error(error: error)),
     );
   }

@@ -10,28 +10,30 @@ part of 'list_type_registers_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ListTypeRegistersModel _$ListTypeRegistersModelFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('ListTypeRegistersModel', json, ($checkedConvert) {
-      final val = ListTypeRegistersModel(
-        typeRegister: $checkedConvert(
-          'typeRegister',
-          (v) => $enumDecodeNullable(_$TypeRegisterEnumMap, v),
-        ),
-        listRegisters: $checkedConvert(
-          'listRegisters',
-          (v) => (v as List<dynamic>?)
-              ?.map((e) => RegisterModel.fromJson(e as Map<String, dynamic>))
-              .toList(),
-        ),
-      );
-      return val;
-    });
+ListTypeRegistersModel _$ListTypeRegistersModelFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('ListTypeRegistersModel', json, ($checkedConvert) {
+  final val = ListTypeRegistersModel(
+    typeRegister: $checkedConvert(
+      'typeRegister',
+      (v) => $enumDecodeNullable(_$TypeRegisterEnumMap, v),
+    ),
+    listRegisters: $checkedConvert(
+      'listRegisters',
+      (v) => (v as List<dynamic>?)
+          ?.map((e) => RegisterModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
+  );
+  return val;
+});
 
-Map<String, dynamic> _$ListTypeRegistersModelToJson(ListTypeRegistersModel instance) =>
-    <String, dynamic>{
-      'listRegisters': instance.listRegisters.map((e) => e.toJson()).toList(),
-      'typeRegister': _$TypeRegisterEnumMap[instance.typeRegister]!,
-    };
+Map<String, dynamic> _$ListTypeRegistersModelToJson(
+  ListTypeRegistersModel instance,
+) => <String, dynamic>{
+  'listRegisters': instance.listRegisters.map((e) => e.toJson()).toList(),
+  'typeRegister': _$TypeRegisterEnumMap[instance.typeRegister]!,
+};
 
 const _$TypeRegisterEnumMap = {
   TypeRegister.debug: 'debug',

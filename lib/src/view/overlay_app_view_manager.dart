@@ -39,7 +39,7 @@ class OverlayAppViewManager {
 }
 
 class _LogPanel extends StatefulWidget {
-  const _LogPanel({required this.width, required this.height});
+  const new({required this.width, required this.height});
 
   final double width;
   final double height;

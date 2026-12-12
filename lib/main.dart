@@ -1,3 +1,4 @@
+import 'package:log_custom_printer/log_custom_printer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overlay_view_logger/overlay_register.dart';
 import 'package:overlay_view_logger/src/view/overlay_box_view.dart';
@@ -65,6 +66,13 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          final debugLog = DebugLog('mimimi');
+          debugLog.sendLog();
+        },
+        child: const Icon(Icons.add),
       ),
     );
   }

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:log_custom_printer/log_custom_printer.dart';
+import 'package:overlay_view_logger/src/core/logs/log_app.dart';
 import 'package:overlay_view_logger/src/data/datasource/drivers/memory_object_data_source.dart';
 import 'package:overlay_view_logger/src/data/manager/data_manager.dart';
 import 'package:overlay_view_logger/src/domain/entities/register_entitie.dart';
@@ -58,6 +60,20 @@ class RegisterRepositoryImpl implements RegisterRepository {
   Future<Result<List<RegisterEntity>, ErrorObj>> getAllRegisters() async {
     try {
       final List<RegisterEntity> registers = await dataManager.getAllRegisters();
+      final List<LoggerObjectBase> logs = await loggerApp.getAllLogs();
+      for (final log in logs) {
+        registers.add(
+          RegisterEntity(
+            typeRegister: TypeRegister.error,
+
+            createdAt: log.logCreationDate,
+            title: log.className,
+            description: log.getMessage(withColor: false),
+            tag: log.tag,
+            typeObject: log.runtimeType.toString(),
+          ),
+        );
+      }
       return Result.success(registers);
     } on Exception catch (error, stackTrace) {
       return Result.failure(
@@ -80,6 +96,20 @@ class RegisterRepositoryImpl implements RegisterRepository {
   }) async {
     try {
       final List<RegisterEntity> registers = await dataManager.getRegistersByType(type);
+      final List<LoggerObjectBase> logs = await loggerApp.getAllLogs();
+      for (final log in logs) {
+        registers.add(
+          RegisterEntity(
+            typeRegister: TypeRegister.error,
+
+            createdAt: log.logCreationDate,
+            title: log.className,
+            description: log.getMessage(withColor: false),
+            tag: log.tag,
+            typeObject: log.runtimeType.toString(),
+          ),
+        );
+      }
       return Result.success(registers);
     } on Exception catch (error, stackTrace) {
       return Result.failure(

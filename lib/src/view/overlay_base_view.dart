@@ -32,7 +32,14 @@ class _OverlayBaseViewState extends State<OverlayBaseView> {
           },
           icon: const Icon(Icons.arrow_back),
         ),
-        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.add))],
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.read<OverlayBloc>().shareRegisters(selectedTypeRegister);
+            },
+            icon: const Icon(Icons.share_outlined),
+          ),
+        ],
       ),
       body: BlocBuilder<OverlayBloc, OverlayBlocState>(
         builder: (context, state) {
@@ -40,65 +47,62 @@ class _OverlayBaseViewState extends State<OverlayBaseView> {
             OverlayBlocStateInitial() => _buildSuccessEmpty(),
             OverlayBlocStateLoading() => const Center(child: CircularProgressIndicator()),
             OverlayBlocStateError(:final error) => Center(child: Text(error.toString())),
-            OverlayBlocStateSuccess(:final registers) =>
-              registers.isEmpty
-                  ? _buildSuccessEmpty()
-                  : Column(
-                      children: [
-                        DropdownButton<TypeRegister>(
-                          alignment: Alignment.center,
-                          items: [
-                            DropdownMenuItem(
-                              value: TypeRegister.debug,
-                              child: Text(
-                                TypeRegister.debug.nameUppercase,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: TypeRegister.debug.color,
-                                ),
-                              ),
-                            ),
-                            DropdownMenuItem(
-                              value: TypeRegister.info,
-                              child: Text(
-                                TypeRegister.info.nameUppercase,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: TypeRegister.info.color,
-                                ),
-                              ),
-                            ),
-                            DropdownMenuItem(
-                              value: TypeRegister.warning,
-                              child: Text(
-                                TypeRegister.warning.nameUppercase,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: TypeRegister.warning.color,
-                                ),
-                              ),
-                            ),
-                            DropdownMenuItem(
-                              value: TypeRegister.error,
-                              child: Text(
-                                TypeRegister.error.nameUppercase,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: TypeRegister.error.color,
-                                ),
-                              ),
-                            ),
-                          ],
-                          value: selectedTypeRegister,
-                          onChanged: (value) {
-                            selectedTypeRegister = value!;
-                            context.read<OverlayBloc>().getRegistersByType(selectedTypeRegister);
-                          },
+            OverlayBlocStateSuccess(:final registers) => Column(
+              children: [
+                DropdownButton<TypeRegister>(
+                  alignment: Alignment.center,
+                  items: [
+                    DropdownMenuItem(
+                      value: TypeRegister.debug,
+                      child: Text(
+                        TypeRegister.debug.nameUppercase,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: TypeRegister.debug.color,
                         ),
-                        _buildSuccessEmpty(),
-                        Expanded(child: ListWidget(registers: registers)),
-                      ],
+                      ),
                     ),
+                    DropdownMenuItem(
+                      value: TypeRegister.info,
+                      child: Text(
+                        TypeRegister.info.nameUppercase,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: TypeRegister.info.color,
+                        ),
+                      ),
+                    ),
+                    DropdownMenuItem(
+                      value: TypeRegister.warning,
+                      child: Text(
+                        TypeRegister.warning.nameUppercase,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: TypeRegister.warning.color,
+                        ),
+                      ),
+                    ),
+                    DropdownMenuItem(
+                      value: TypeRegister.error,
+                      child: Text(
+                        TypeRegister.error.nameUppercase,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: TypeRegister.error.color,
+                        ),
+                      ),
+                    ),
+                  ],
+                  value: selectedTypeRegister,
+                  onChanged: (value) {
+                    selectedTypeRegister = value!;
+                    context.read<OverlayBloc>().getRegistersByType(selectedTypeRegister);
+                  },
+                ),
+
+                Expanded(child: ListWidget(registers: registers)),
+              ],
+            ),
           };
         },
       ),
@@ -108,7 +112,7 @@ class _OverlayBaseViewState extends State<OverlayBaseView> {
   @override
   void initState() {
     super.initState();
-    context.read<OverlayBloc>().getAllRegisters();
+    context.read<OverlayBloc>().getRegistersByType(selectedTypeRegister);
   }
 
   Widget _buildSuccessEmpty() {

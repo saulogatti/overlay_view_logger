@@ -20,4 +20,6 @@ abstract interface class RegisterRepository {
   Future<Result<void, ErrorObj>> removeRegister(RegisterEntity register);
   // Remove todo por tipo de registro
   Future<Result<void, ErrorObj>> removeRegistersByType({required TypeRegister type});
+
+  Future<Result<bool, ErrorObj>> shareRegisters({required TypeRegister type});
 }

@@ -24,4 +24,6 @@ abstract interface class RegisterDataSourceProvider {
   /// Retorna:
   /// Um [Future] concluído quando a persistência terminar.
   Future<void> saveData(ListTypeRegistersModel data);
+
+  Future<bool> shareData(TypeRegister type);
 }

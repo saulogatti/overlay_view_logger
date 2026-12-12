@@ -91,6 +91,10 @@ class DataManager {
     await registerProvider.saveData(ListTypeRegistersModel(typeRegister: typeRegister));
   });
 
+  Future<bool> shareRegisters(TypeRegister type) async {
+    return await registerProvider.shareData(type);
+  }
+
   Future<ListTypeRegistersModel> _getTypeRegisters(TypeRegister typeRegister) async {
     if (_mapTypeRegisters.containsKey(typeRegister)) {
       return _mapTypeRegisters[typeRegister]!;
